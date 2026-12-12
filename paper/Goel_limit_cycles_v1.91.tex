@@ -1,0 +1,957 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdfauthor={Dave Goel},pdftitle={Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium}}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{corollaryb}{Corollary B}
+\newtheorem*{propositionc}{Proposition C}
+\newtheorem{lemma}{Lemma}
+\newcommand{\K}{K^\circ}
+\newcommand{\Snet}{\mathbb S_2}
+\setlength{\emergencystretch}{1.6em}
+\title[Limit cycles in planar quadratic mass-action systems]{Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium}
+\author{Dave Goel}
+\subjclass[2020]{Primary 34C07, Secondary 92E20}
+\keywords{limit cycle, mass-action kinetics, quadratic vector field, planar dynamical system}
+\dedicatory{\upshape First version: December 11, 2026. This version (1.91): December 11, 2026.}
+\begin{document}
+\begin{abstract}
+How can the limit cycles of a planar quadratic mass-action system be
+distributed among its equilibria? We prove that if cycles in the open
+positive quadrant surround two different equilibria, exactly one
+surrounds each, even when the cycles are nonhyperbolic. Thus any
+three or more positive limit cycles surround the same equilibrium.
+Building on Zegeling's distribution theorems for quadratic fields,
+we obtain the result from the signs of the vector field on the axes,
+without prescribing the number of equilibria. We give rigorous
+enclosures for the two cycles of an eleven-reaction network
+with rational rates and show that eight reactions suffice for one
+positive cycle around each of two equilibria.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+Can a chemical reaction network have two limit cycles around one
+equilibrium and a third around another? We prove that this is
+impossible for two species under mass action when each reactant
+complex contains at most two molecules. We count only cycles lying
+entirely in the open positive quadrant and call them \emph{positive}.
+Products may contain any number of molecules.
+
+An unrestricted planar quadratic field can even have three cycles around one equilibrium and a
+fourth around another, as the examples of Chen and Wang \cite{CW}
+and Shi \cite{Shi} show. Escher obtained three coexisting cycles in the chemical class
+in 1981. We base this attribution on Escher's abstract \cite{E}
+and \cite[Lemma~6]{CE}, as the full text of \cite{E} was unavailable to us. In their 2025
+paper Craciun and Erban \cite[\S1]{CE} ask which numbers and
+configurations of cycles can occur in chemical systems of given
+order. Our result determines the arrangement whenever two distinct
+equilibria are surrounded. In particular, all three of Escher's
+cycles must enclose the same equilibrium.
+
+Write $K=[0,\infty)^2$ and $\K=(0,\infty)^2$. A limit cycle is an
+isolated periodic orbit. We count it once, whatever its multiplicity.
+In a quadratic field each limit cycle encloses precisely one
+equilibrium, and the cycles enclosing the same equilibrium form a
+\emph{nest} \cite[\S1]{Z}. At most two nests occur.
+
+\begin{theorema}
+Let $F=(P,Q)$ be a real polynomial field of degree at most two satisfying
+\begin{equation}\label{faces}
+ P(0,y)\geq 0\quad(y\geq 0),\qquad Q(x,0)\geq 0\quad(x\geq 0).
+\end{equation}
+If two distinct nests contain limit cycles in $\K$, each contains
+exactly one limit cycle in $\K$.
+\end{theorema}
+
+\noindent
+The normal component may vanish on an entire axis. The mass-action
+systems above form the class $\Snet$ of \cite{CE} and satisfy
+\eqref{faces}. Theorem A is sharp. An eleven-reaction example has
+one repelling and one attracting cycle around different foci.
+An affine change realizes the same dynamics with eight reactions.
+The maximum number of positive cycles in a single nest remains open.
+\newpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1pt]
+  \definecolor{nestgreen}{RGB}{0,107,69}
+  \definecolor{nestrule}{RGB}{177,40,28}
+  \definecolor{nestgrey}{RGB}{91,94,99}
+  \tikzset{
+    known/.style={draw=nestgreen!77!black,line width=1.05pt,fill=nestgreen!10},
+    ruled/.style={draw=nestrule!65,fill=nestrule!10,line width=.8pt},
+    open/.style={draw=nestgrey,fill=nestgrey!10,densely dashed,line width=.8pt},
+    newrule/.style={draw=nestrule,fill=nestrule!22,line width=1.4pt},
+    certain/.style={draw=nestgreen,fill=nestgreen!22,line width=1.65pt}}
+  \node[font=\bfseries] at (0,2.30) {Two occupied nests in the open positive quadrant};
+  \node at (-3.50,1.67) {\textbf{Before}\quad General quadratic bound};
+  \node at (3.50,1.67) {\textbf{After}\quad With the axis inequalities};
+  \draw[black!30] (0,1.95)--(0,-1.57);
+  \foreach \location/\extra/\inner/\nestcount in
+    {-5/open/known/{1 or more},-2/ruled/known/{Exactly 1},
+      2/newrule/certain/{Exactly 1},5/ruled/known/{Exactly 1}}{
+    \begin{scope}[shift={(\location,0)}]
+      \draw[\extra,rotate=15] (0,0) ellipse (1.23 and .91);
+      \draw[\inner,rotate=15] (0,0) ellipse (.69 and .48);
+      \fill (0,0) circle (1.65pt);
+      \node at (0,-1.30) {\nestcount};
+    \end{scope}
+  }
+  \node[font=\large\bfseries,text=nestgrey] at (-3.94,.94) {?};
+  \foreach \location/\tone in {-2/65,2/100,5/65}{
+    \begin{scope}[shift={(\location,0)}]
+      \draw[nestrule!\tone,line width=1.55pt,line cap=round]
+        (.74,.59)--(1.08,.93) (.74,.93)--(1.08,.59);
+    \end{scope}
+  }
+  \node[font=\footnotesize] at (0,-2.03)
+    {$\bullet$ equilibrium\qquad Inner loop = one cycle\qquad
+    \textcolor{nestgrey}{\textbf{?}} extra cycle not excluded\qquad
+    \textcolor{nestrule}{$\boldsymbol{\times}$} extra cycle excluded};
+\end{tikzpicture}
+\caption{Positive limit cycles in two nests, ordered by decreasing count.
+The outer loops test for a second cycle. The general quadratic
+bound excludes it in at least one nest. Under the axis inequalities
+Theorem A excludes it in both. The curves are schematic.}\label{fig:nests}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{Positive cycles in two occupied nests. Counts are in decreasing order.}\label{tab:counts}
+\centering\small
+\begin{tabular}{@{}p{.46\linewidth}@{\hspace{.045\linewidth}}p{.46\linewidth}@{}}
+\toprule
+\textbf{Before} & \textbf{After (this paper)}\\
+\midrule
+The general quadratic theorem \cite{Z,Zhang} gives $(k,1)$ with
+$k\geq1$. &
+The axis inequalities force $(1,1)$, attainable with eight reactions.\\[5pt]
+With four distinct real finite equilibria, two occupied nests
+have counts $(1,1)$ \cite{Z,ZK}. &
+No extra hypothesis on the number or simplicity of equilibria is
+needed under \eqref{faces}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:nests} and Table~\ref{tab:counts} compare the two bounds. Zegeling \cite{Z} supplied a proof of the general distribution
+theorem filling gaps in Zhang's argument \cite{Zhang}. The stronger
+four-equilibrium theorem suggests a route to Theorem A.
+Suppose two positive cycles surround one equilibrium and a third
+surrounds another. Fix one cycle from each nest. Even when a small perturbation destroys an orbit,
+the field still winds once along its old contour. Make the axis inequalities strict and choose a
+generic nearby quadratic field. The two disjoint interiors
+contribute index two, whereas a sufficiently large coordinate
+triangle has boundary index at most one. This forces a third real
+equilibrium. B\'ezout's theorem gives four intersections in all,
+and nonreal intersections occur in conjugate pairs. Persistence
+and splitting then recover the forbidden distribution in a field
+with four real equilibria.
+
+Let $S(2)$ denote the supremum of the number of positive limit
+cycles in $\Snet$.
+\begin{corollaryb}
+Every system in $\Snet$ with at least three positive limit cycles
+has them all around one equilibrium. In particular, $S(2)\geq4$ if
+and only if some system in $\Snet$ has at least four positive limit
+cycles around a single equilibrium.
+\end{corollaryb}
+
+Indeed, there are at most two nests, and Theorem A permits only
+two positive cycles if both nests contain any. Since the counts
+are integers, $S(2)\geq4$ requires a system with at least four.
+Section~\ref{charts} recovers Escher's lower bound $S(2)\geq3$
+\cite[Lemma~6]{CE} by retaining three cycles of Shi's example (the Songling system) in mass-action coordinates. No affine chart satisfying
+\eqref{faces} can place both of its foci in $\K$.
+
+\begin{propositionc}
+An eleven-reaction system in $\Snet$ with rational rates has exactly
+two limit cycles, one repelling around $(1,2)$ and one attracting
+around $(2,3)$. Both are hyperbolic and positive. An eight-reaction
+system also realizes one positive limit cycle in each nest.
+\end{propositionc}
+
+For two positive cycles with disjoint interiors, the minimum
+number of reactions lies between five and eight if reactant
+complexes have size at most two and product complexes at most
+three (Section~\ref{discussion}).
+\newpage
+
+\section{Mass action and the signs on the axes}
+Let $x,y$ be the concentrations of species $X,Y$. The contribution
+to $(\dot x,\dot y)$ of a reaction with rate constant $\kappa>0$ is
+\[
+ iX+jY\longrightarrow kX+\ell Y
+ \qquad\longmapsto\qquad \kappa x^iy^j(k-i,\ell-j),
+\]
+where $i,j,k,\ell$ are nonnegative integers. We allow the empty complex
+and require $i+j\leq2$. If one also imposes $k+\ell\leq2$, the
+resulting smaller class $\mathbb M_2$ admits no limit cycles
+\cite{CE,Pota,ST}.
+
+A polynomial pair $(P,Q)$ of degree at most two can be realized in
+$\Snet$ precisely when every coefficient of $P(0,y)$ and of $Q(x,0)$
+is nonnegative. This is the H\'ars--T\'oth criterion
+\cite[Theorems 3.1--3.2]{HT} in this setting. Indeed, a reaction
+consuming $X$ must have $X$ among its reactants, and similarly for
+$Y$. Conversely, for each nonzero term in each component use its
+exponents as the reactant complex. Add or remove one molecule of
+the corresponding species according to the sign, with the absolute
+coefficient as rate. The coefficient conditions ensure that a
+molecule to be removed is present. Condition~\eqref{faces} is
+strictly weaker than the coefficient inequalities. A face polynomial
+such as $(y-1)^2$ has a negative coefficient but takes only
+nonnegative values.
+
+\section{Two occupied nests}
+In Lemmas~\ref{triangle} and~\ref{lem:four}, $F=(P,Q)$ is a real
+planar polynomial field of degree at most two.
+\subsection{Index on a coordinate triangle}
+For $R>0$, let $T_R$ be the part of $K$ where $x+y\leq R$.
+We traverse the boundary of this triangle counterclockwise.
+
+\begin{lemma}\label{triangle}
+If $F$ satisfies \eqref{faces} and has no zero on $\partial T_R$,
+its winding number there is at most one.
+\end{lemma}
+
+\begin{proof}
+Choose the argument of $F$ at the origin in $[0,\pi/2]$.
+Continue it from the origin along the bottom side in $[0,\pi]$
+and along the left side in $[-\pi/2,\pi/2]$. These continuous
+branches allow tangencies. Write $\alpha,\beta$ for their values
+at $(R,0),(0,R)$, respectively. Together the two sides contribute
+$\alpha-\beta\leq 3\pi/2$ to the change of argument.
+
+On the diagonal, traversed from $(R,0)$ to $(0,R)$ with affine
+parameter, $P+iQ$ is a polynomial of degree at most two which
+never vanishes on the segment. Each linear factor traces a line
+segment missing zero. Such a segment lies in an open half-plane
+bounded by a line through zero, so its change of argument has
+magnitude strictly less than $\pi$. A nonzero constant contributes
+zero. Thus the diagonal contributes less than $2\pi$, and the total
+change is strictly less than $4\pi$. It is an integral multiple
+of $2\pi$.
+\end{proof}
+
+\subsection{Four real equilibria in nearby fields}
+\begin{lemma}\label{lem:four}
+Suppose $F$ satisfies \eqref{faces} and has two limit cycles in $\K$
+with disjoint interiors. Then $F$ is a coefficientwise limit of
+quadratic fields with four distinct simple real finite equilibria.
+\end{lemma}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+  \definecolor{indexgreen}{RGB}{0,98,68}
+  \fill[indexgreen!6] (0,0)--(4.95,0)--(0,4.95)--cycle;
+  \draw[thick] (0,0) node[below left] {$0$}--(4.95,0) node[below] {$(R,0)$}
+    --(0,4.95) node[above] {$(0,R)$}--cycle;
+  \draw[->,very thick] (2.20,0)--(2.67,0);
+  \draw[->,very thick] (0,2.70)--(0,2.23);
+  \draw[->,very thick] (2.66,2.29)--(2.32,2.63);
+  \foreach \coordX/\coordY in {1.00/2.61,2.70/.92}{
+    \begin{scope}[shift={(\coordX,\coordY)}]
+      \draw[draw=indexgreen,fill=white,line width=1.1pt,rotate=-23] (0,0) ellipse (.78 and .53);
+      \node[text=indexgreen] at (0,0) {$+1$};
+    \end{scope}
+  }
+  \fill (1.04,.89) circle (1.75pt);
+  \node[right] at (1.04,.89) {$-1$};
+  \node[anchor=west,font=\bfseries] at (5.70,4.25) {Index sums for the nearby field};
+  \foreach \rowY/\region/\total in
+    {3.42/{Whole triangle}/{$\leq 1$},2.73/{Two contour interiors}/{$1+1=2$},
+     1.86/{Remainder of the triangle}/{$\leq -1$}}{
+    \node[anchor=west] at (5.70,\rowY) {\region};
+    \node[anchor=east] at (12.80,\rowY) {\total};
+  }
+  \draw[black!50] (5.82,2.32)--(12.68,2.32);
+  \node[anchor=west,align=left] at (5.70,.84)
+    {At least one equilibrium of index $-1$\\lies outside both contours in the triangle.};
+\end{tikzpicture}
+\caption{Arrows orient the boundary of the triangle. The original cycles
+serve as fixed contours for the nearby field. Their winding numbers
+persist even if the curves cease to be trajectories. The dot marks
+one negative-index equilibrium of the nearby field, whose zeros are simple.}\label{fig:index}
+\end{figure}
+
+\begin{proof}
+Fix the two cycles as counterclockwise contours. On each the
+direction of $F$ agrees everywhere with the positive tangent or
+everywhere with its negative. The winding number is therefore $+1$.
+The contours and their interiors lie in $\K$ by convexity. Since
+$F$ is nonzero on the contours, both winding numbers persist under
+small perturbations, without any requirement that the contours
+remain periodic orbits.
+
+First add $\varepsilon(1+x^2+y^2)$ to each component of $F$.
+On either coordinate face the inward component is now at least
+$\varepsilon(1+s^2)$, where $s\geq0$ measures distance from the
+origin. Since $s\leq1+s^2$, strict positivity survives a sufficiently
+small open ball of further coefficient perturbations.
+
+In that ball choose a pair whose homogenized quadratics intersect
+transversely with no common zero at infinity. Such pairs are dense.
+A nonzero resultant of the leading homogeneous parts excludes a
+common zero at infinity. Failure of transversality is also an
+algebraic condition. The pair $x^2-1,y^2-1$ avoids both exceptions. B\'ezout's theorem gives four simple finite intersections
+over $\mathbb C$. Let $\varepsilon$ and the further perturbations
+tend to zero, obtaining fields $F_j$.
+
+As in Figure~\ref{fig:index}, for each sufficiently large $j$ choose $R$ so large that the
+triangle contains both contours and all zeros of $F_j$ in $K$ in
+its interior. The axes are zero-free. The sum of the indices in the
+triangle is at most one by Lemma~\ref{triangle}, whereas the two
+interiors already contribute two. Hence there is a negative-index
+equilibrium outside both contours in the triangle. We have found
+at least three real intersections. Nonreal ones occur in conjugate
+pairs, so all four are real.
+Each interior contains an odd number of equilibria, since every simple
+equilibrium has index $+1$ or $-1$ and the sum inside is $+1$.
+There are four equilibria in all, with at least one outside both
+interiors. Thus each interior contains exactly one equilibrium,
+of index $+1$.
+\end{proof}
+
+\subsection{Persistence and splitting}
+We shall use two distribution theorems for real quadratic fields on
+the whole plane. Each limit cycle surrounds exactly one equilibrium,
+a focus, and there are at most two nests \cite[\S1]{Z}. If both nests are occupied,
+one contains just one cycle \cite[Theorem~1.2]{Z}. If there are four
+distinct real finite equilibria, each occupied nest in a two-nest
+configuration contains just one cycle
+\cite[Theorem~5.4]{Z}, \cite{ZK}. These statements count distinct
+cycles, irrespective of multiplicity \cite[Definition~1.1 and
+\S6.2]{Z}.
+
+On a short transversal write $D$ for the displacement of the first
+return map. If $D$ changes sign at a cycle, choose a point on either
+side with opposite displacement signs. The map remains defined on
+this interval for all sufficiently close fields, and the endpoint
+signs persist. Thus the displacement cannot vanish identically.
+Analyticity gives an isolated sign-changing zero
+between them. By shrinking the interval and the perturbation we
+can confine the new orbit to any prescribed thin annulus about the
+original orbit, winding once around its hole.
+
+At a semistable cycle the isolated zero has even order. Here the two
+endpoint signs agree. If a small perturbation makes the displacement at
+the old zero opposite in sign to both endpoint values, the new
+displacement changes sign on each side. To see which perturbations
+do this, let $F_s$ be a family with $F_0=F$ and put
+$H=\partial_s F_s|_{s=0}$. Along a periodic solution $z(t)$ of
+period $T$, the derivative of the displacement with respect to $s$ at
+$s=0$, evaluated at the original section point, is, up to a nonzero
+section factor,
+\[
+ \int_0^T \exp\!\left(\int_t^T \operatorname{div}F(z(r))\,dr\right)
+              \det(F,H)(z(t))\,dt .
+\]
+Indeed, for the variation $w$ starting at zero,
+$\det(F,w)'=(\operatorname{div}F)\det(F,w)+\det(F,H)$.
+The variation in return time adds a tangent vector, which drops out
+of the determinant. Thus a determinant of one sign, nonzero except
+at isolated points, suffices. In particular, for a constant rotation
+$F_s=R_s F$ of the output vectors the determinant is $|F|^2$.
+One sign of the angle splits the cycle.
+
+We next split two chosen semistable cycles in distinct nests at
+once. The line through the foci belongs to an isocline whose
+second straight-line branch meets it strictly between the foci
+\cite[Lemma~2.2 and (2.3)]{Z}. If this second line is invariant,
+there is at most one limit cycle \cite[Lemma~4.2]{Z}, excluding
+two nests. Otherwise, in affine coordinates $(u,v)$ the line
+through the foci becomes $v=0$ and the second line becomes $u=0$.
+With the foci at $(u_1,0),(u_2,0)$, where $u_1<0<u_2$,
+Zegeling's form \cite[(2.4)]{Z} is
+\[
+ \dot u=a_{11}uv+f,\qquad \dot v=b_{11}uv+f,\qquad a_{11}>b_{11},
+\]
+where the shared polynomial is $f(u,v)=(1-u/u_1)(1-u/u_2)+p_1v+p_2v^2$.
+Neither cycle meets $u=0$. At any intersection the two components
+would be equal and nonzero, so the crossing would be transverse.
+At the endpoints of a component of this line inside the cycle,
+the crossings would have opposite directions. Thus $f(0,v)$ would
+vanish between them, giving a second enclosed equilibrium.
+
+Adding $s$ to both $a_{11}$ and $b_{11}$ gives determinant
+$(a_{11}-b_{11})u^2v^2$. Adding $s$ to $p_1$ instead gives
+$(a_{11}-b_{11})uv^2$ \cite[Lemma~6.3]{Z}.
+The zeros on each cycle are isolated since an analytic cycle
+cannot lie in $v=0$. The first perturbation rotates the field
+the same way in both nests and the second in opposite directions.
+Allowing either sign of $s$ gives all four determinant sign pairs.
+The two fixed nonzero section factors merely permute the pairs, so
+we can prescribe both displacement signs. We use these perturbations
+only in the unrestricted quadratic class.
+
+\subsection{Proof of Theorem A}
+\begin{proof}
+We may assume that $F$ has degree two and coprime components.
+For an affine-linear field the time average of a periodic solution
+is an equilibrium. Small dilations about it give nearby periodic
+orbits. A common nonconstant factor of $P,Q$ cannot vanish on a periodic
+orbit and has constant sign near it. Dividing it out gives an affine-linear
+field with the same local orbit curves, possibly traversed in
+reverse. The nearby orbits stay in this neighborhood, so the
+original orbit cannot be isolated.
+
+Suppose that two cycles in the open quadrant surround one equilibrium
+and a third surrounds another. Thus the invariant-line case of Section~3.3 is excluded.
+
+Throughout the argument we choose disjoint thin annuli preserving
+the nesting of the selected orbits. Two nested cycles enclose the
+same equilibrium, since the outer one contains the interior of the
+inner one and encloses only one equilibrium. Cycles with disjoint
+interiors enclose distinct equilibria.
+
+By \cite[Theorem~1.2]{Z} the second nest consists of a single cycle.
+Its displacement must change sign. Suppose instead that the
+singleton is semistable. If the displacement changes sign at both
+selected cycles of the first nest, they persist under a rotation
+splitting the singleton. If either is semistable, split that one
+simultaneously with the singleton. Even if both are semistable and the other disappears,
+the chosen one alone gives two cycles. In either case both nests now
+contain at least two cycles, contrary to the same theorem.
+
+Apply Lemma~\ref{lem:four} to one cycle from each nest to obtain
+$F_j\to F$ with four distinct simple real finite equilibria.
+If the displacement changes sign at both selected cycles in
+the first nest, all three sign changes persist for large $j$, contradicting
+\cite[Theorem~5.4]{Z}. Otherwise split one semistable cycle in the
+first nest by a small constant output rotation $R_\theta$.
+Again the other cycle in that nest may disappear. The two new sign
+changes and the one in the second nest suffice.
+
+Fix this angle and choose three disjoint thin annuli with their
+transverse intervals for $R_\theta F$. Only now take $j$ large.
+The fields $R_\theta F_j$ have the same four equilibria as $F_j$
+because $R_\theta$ is invertible. The three sign changes persist,
+giving two nested cycles and a third with interior disjoint from
+both. This again contradicts \cite[Theorem~5.4]{Z}.
+\end{proof}
+
+\section{Which cycles can a kinetic chart retain?}\label{charts}
+Call an invertible affine chart, with either time direction,
+\emph{inward} if the new field satisfies \eqref{faces}, and
+\emph{kinetic} if its face coefficients are nonnegative. A kinetic chart need not
+place the cycles of interest in the positive quadrant \cite[discussion before
+Definition~3.3 and \S3.2.1]{PVE}. Consider
+\begin{equation}\label{classical}
+ P=\lambda x-y-Ax^2+cxy+y^2,\qquad Q=x(1+dx-My).
+\end{equation}
+For Shi's example (the Songling system) use the parameters of
+Galias and Tucker \cite[Eq.~(1) and Theorem~1]{GT},
+\[
+ A=10,\quad d=1,\quad c=5+\delta,\quad M=25-8\varepsilon+9\delta,
+ \qquad(\delta,\varepsilon,\lambda)=(-10^{-13},-10^{-52},-10^{-200}).
+\]
+There are exactly four cycles, three around $(0,0)$ and one around
+$(0,1)$. For Chen and Wang \cite{CW} we use the form of Yu and
+Zeng \cite[Eq.~(12)]{YZ},
+\[
+ A=3,\quad d=2/9,\quad M=3,\quad c=1-\delta_1,\quad\lambda=-\delta_2.
+\]
+The inequalities below hold throughout $|\delta_i|\leq1/10$.
+The four-cycle construction uses suitably chosen small positive
+parameters. The count is not asserted throughout the box.
+
+\subsection{The obstruction}
+No inward chart retains all four cycles in $\K$, by Theorem A.
+In fact no such chart even places both foci in $\K$. To see this,
+put $k=1/M$ and $h=d/M$. The nullcline $Q=0$ consists of $x=0$
+and $y=k+hx$. On the first line the equilibria $(0,0),(0,1)$
+have Jacobian determinants $1,M-1$, respectively. On the second,
+$P=c_2x^2+c_1x+c_0$, with
+\[
+ c_2=-A+ch+h^2,\qquad c_1=\lambda-h+ck+2kh,\qquad c_0=k^2-k.
+\]
+For Songling, $24<M<26$ and $4<c<5$ give $c_2<-9$,
+$|c_1|<1/5$ and $c_0<-1/30$, so the discriminant is negative.
+For Chen and Wang the discriminant is
+\[
+ \left(-\delta_2+\frac{1-\delta_1}{3}-\frac{2}{81}\right)^2
+ +\frac89\left(-3+\frac{2(1-\delta_1)}{27}+\frac4{729}\right).
+\]
+It is convex, so its maximum on the box occurs at a corner.
+There $|c_1|\leq179/405<1/2$ and $c_2\leq-10618/3645<-2$,
+giving strict negativity again.
+
+The only finite equilibria thus both have index $+1$. An affine
+change of coordinates, even one reversing orientation, conjugates
+the linearization, and time reversal negates it. Neither operation
+changes the determinant in dimension two, hence neither changes
+these indices. If both equilibria were in $\K$, a sufficiently
+large coordinate triangle would have boundary winding number two,
+contrary to Lemma~\ref{triangle}.
+
+\subsection{Retaining the origin nest}
+Set $t=20$, take $X=x-t(y-k)$, $Y=k-y$, and reverse time.
+The inverse is $x=X-tY$, $y=k-Y$. The new field $G=(-P+tQ,Q)$
+in these coordinates satisfies
+\begin{align*}
+ G_2(X,0)&=dX^2,\\
+ G_1(0,Y)&=k(1-k)+\left[-1+t\lambda+(2+ct)/M\right]Y\\
+ &\hspace{20mm}+\left[dt^3+(A-M)t^2-ct-1\right]Y^2 .
+\end{align*}
+For Songling the last two coefficients exceed
+$-1-20\cdot10^{-200}+82/26$ and $8000-16\cdot400-5\cdot20-1$,
+respectively. For Chen and Wang they are at least $-3+20/3$ and
+$16000/9-23$. These bounds and $k(1-k)$ are positive. The chart
+is therefore kinetic.
+
+The foci map to $(tk,k)$ and $(t(k-1),k-1)$. A cycle surrounding
+the first point meets a ray from it to infinity in $\K$. From a point of
+intersection up to a possible first exit, local Lipschitz continuity on
+a compact rectangle and the face signs give $G_i\geq-LX_i$ for
+$X_1=X$, $X_2=Y$. Thus $X_i(s)\geq X_i(0)e^{-Ls}$, excluding
+the exit. Periodicity puts the whole cycle in $\K$. By convexity, no
+cycle surrounding the second point can lie entirely in $\K$. This rational
+chart retains exactly three cycles for the fixed Songling field
+and retains the three reported origin cycles for Chen--Wang.
+
+\section{Realizing two occupied nests}\label{example}
+Set $\mu=10^{-12}$. In Table~\ref{rates} each product and its
+adjacent rate specify one reaction from the reactant at left.
+A dash means no reaction, whereas $\varnothing$ denotes the empty
+complex.
+
+\begin{table}[ht]
+\caption{A network attaining one positive cycle in each nest.}
+\label{rates}
+\centering
+\begin{tabular}{ccrcr}
+\toprule
+Reactant & Product changing $X$ & Rate & Product changing $Y$ & Rate\\
+\midrule
+$\varnothing$ & --- & --- & $Y$ & $10+3\mu$\\
+$X$ & $\varnothing$ & $2$ & $X+Y$ & $2+\mu$\\
+$Y$ & $X+Y$ & $1$ & $\varnothing$ & $10+3\mu$\\
+$2X$ & $3X$ & $4$ & $2X+Y$ & $16-2\mu$\\
+$X+Y$ & $Y$ & $4$ & $X$ & $20-2\mu$\\
+$2Y$ & $X+2Y$ & $1$ & $3Y$ & $8$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rate polynomials are
+\begin{align*}
+ P&=4x^2-4xy+y^2-2x+y,\\
+ Q&=(16-2\mu)x^2-(20-2\mu)xy+8y^2+(2+\mu)x-(10+3\mu)y+10+3\mu.
+\end{align*}
+Both are unchanged under $T(x,y)=(3-x,5-y)$. As $DT=-I$, this
+reflection reverses time. It exchanges $p=(1,2)$ and $q=(2,3)$,
+two equilibria with Jacobian determinant $2+\mu$ and traces
+$-\mu$ and $\mu$, respectively. Thus a repelling cycle near $p$
+will give an attracting cycle near $q$.
+
+To locate the other equilibria put $t=x-1$, $w=y-x-1$. Then
+\[
+ P=(t-w)(t-w-1),\qquad Q-4P=w[(2+\mu)(2t-1)+4w].
+\]
+With $c=(2+\mu)/(8+2\mu)$ the remaining solutions have $(t,w)=(c,c)$
+and $(1-c,-c)$. Both are saddles with determinant $-(2+\mu)$.
+
+\subsection{An annulus at a fixed rational parameter}\label{annulus}
+\begin{proof}[Proof of the eleven-reaction assertion of Proposition C]
+Use $u=x-1$, $v=2x-y$ near $p$, and set $r^2=u^2+v^2/2$.
+In these coordinates $F=(\dot u,\dot v)$ is given by
+\[
+ \dot u=-v+v^2,\qquad
+ \dot v=2u-8u^2+12uv-6v^2+\mu(u-v)(1-2u).
+\]
+We seek an energy whose derivative is approximated by
+$-\mu r^2+24r^4$ on the scale $r^2$ of order $\mu$. These balance at $r^2=\mu/24$, suggesting
+levels on either side. Take
+\begin{align*}
+ E={}&r^2+\tfrac{\mu}{2}(u^2-uv)-\tfrac{32}{3}u^3-6uv^2-\tfrac73v^3\\
+     &+24u^4+12u^3v+30uv^3+\tfrac32v^4 .
+\end{align*}
+For $0<r\leq R=1/(2\cdot10^6)$, direct polynomial bounds give
+\begin{equation}\label{bounds}
+\begin{aligned}
+ |E-r^2|&<r^2/1000,& uE_u+vE_v&>1999r^2/1000,\\
+ |\dot E+\mu r^2-24r^4|&<\mu r^2/20,&
+ u\dot v-v\dot u&>199r^2/100 .
+\end{aligned}
+\end{equation}
+At the stated value of $\mu$, expand the four remainders
+\[
+ E-r^2,\quad uE_u+vE_v-2r^2,\quad \dot E+\mu r^2-24r^4,\quad
+ u\dot v-v\dot u-2r^2.
+\]
+Collect like terms. For each remainder $\sum a_{ij}u^iv^j$ use
+\begin{equation}\label{major}
+ \frac{|\sum a_{ij}u^iv^j|}{r^h}
+ \leq\sum |a_{ij}|\,2^j R^{i+j-h}
+ \qquad (i+j\geq h)
+\end{equation}
+with $h=2$, since $|u|\leq r$ and $|v|\leq2r$.
+The four sums are less than $1/1000,1/1000,\mu/20,1/100$,
+respectively.
+
+Consider the annulus $\mu/32\leq E\leq\mu/16$ inside $r\leq R$.
+The radial derivative in \eqref{bounds} is positive, and at $r=R$
+we have $E>\mu/16$. Each bounding level is therefore a smooth
+simple closed curve meeting each ray once. On $E=L$,
+\[
+ 1000L/1001\leq r^2\leq1000L/999.
+\]
+Consequently $\dot E/r^2$ is negative on the inner boundary and
+positive on the outer one. Indeed, dividing by $\mu$ as well, an
+upper bound on the inner level is $-1+24000/(32\cdot999)+1/20<0$,
+and a lower bound on the outer level is
+$-1+24000/(16\cdot1001)-1/20>0$. The annulus traps the backward
+flow. The angular inequality excludes equilibria there, so the
+Poincar\'e--Bendixson theorem gives a periodic orbit in its interior.
+
+To verify isolation and stability, let $\phi=12u+6v+36u^2$. Then
+\[
+ \operatorname{div}F-\nabla\phi\cdot F+\mu-48r^2
+  =\mu(-4u+6v+12u^2-12uv)-72uv^2.
+\]
+The right side has absolute value less than $\mu/20$ by
+\eqref{major} with $h=0$. Throughout the annulus,
+\[
+ \operatorname{div}F-\nabla\phi\cdot F
+ \geq \mu\left(-1+\frac{48000}{32\cdot1001}-\frac1{20}\right)
+ >\frac{\mu}{3}.
+\]
+Over a period the derivative of $\phi$ integrates to zero.
+The nontrivial Floquet multiplier is the exponential of the
+integral of the divergence and hence exceeds one. The orbit is
+repelling and hyperbolic. It is unique in this annulus. Indeed,
+the angular inequality makes every periodic orbit there wind
+around the hole. Between two such orbits $e^{-\phi}F$ would have
+positive divergence and zero boundary flux.
+
+Reflection gives the attracting cycle near $q$. The bounds on
+$r^2$ place both orbits in
+\[
+ \frac{17}{10^8}<\sqrt{u^2+v^2/2}<\frac{26}{10^8},
+ \qquad
+ (u,v)=
+ \begin{cases}
+ (x-1,2x-y)&\text{near }p,\\
+ (2-x,1-2x+y)&\text{near }q.
+ \end{cases}
+\]
+These enclosures are disjoint and lie in $\K$. Theorem A gives
+uniqueness in each nest in $\K$. As there are four distinct real
+finite equilibria, \cite[Theorem~5.4]{Z} gives uniqueness in each
+nest in the whole plane.
+\end{proof}
+
+\subsection{A realization with eight reactions}\label{eight}
+We seek affine coordinates in which the two mixed coefficients
+agree, so a single reaction supplies both terms. We also eliminate
+the linear term in the first concentration from the second equation.
+The size limits remain two molecules per reactant complex and
+three per product complex.
+
+Keep $\mu=10^{-12}$ and write $R=1/(2\cdot10^6)$ as above. For $2\leq k\leq3$ put
+\begin{align*}
+ b&=k+6-(6+\mu)/k,&
+ a&=(12+3\mu-k-b)/(12+2\mu),\\
+ C&=(1-a)(10+3\mu-(8+2\mu)a),&
+ U&=8+2\mu-(12+2\mu)k+(6+k)k^2.
+\end{align*}
+The function $b$ increases from $5-\mu/2$ to $7-\mu/3$, so
+$0.16<a<0.42$ and $C>0$. Also $U\geq4-4\mu>0$.
+Choose a zero in $(2,3)$ of
+\[
+ H(k)=(16+4\mu)a-(18+5\mu)+kb.
+\]
+Such a zero exists since direct substitution gives
+$H(2)<-1$ and $H(3)>5$.
+
+Set $z=2x-y$, $\xi=x-a$ and $\eta=(k\xi-z)/b$. This affine
+change has determinant $1/b$. On the first annulus, the bounds
+of Section~\ref{annulus} give $x\geq1-R$ and $z\leq2R$.
+Since $T$ sends $z$ to $1-z$, on the reflected annulus
+$x\geq2-R$ and $z\leq1+2R$. Both map into $\xi,\eta>0$.
+As $\dot\xi=P$ and $b\dot\eta=Q+(k-2)P$, substitution gives
+\begin{align*}
+ \dot\xi&=-k\xi+b\eta+k^2\xi^2-2kb\xi\eta+b^2\eta^2,\\
+ \dot\eta&=C/b-b\eta+(U/b)\xi^2-2kb\xi\eta+(k+6)b\eta^2.
+\end{align*}
+Before imposing $H(k)=0$ the second component contains
+the additional term $\xi H(k)/b$. The mixed coefficient in
+$\dot\eta$ reduces to $-2kb$ because $12+2\mu-2k(k+6)=-2kb$. Writing $X_1,X_2$ for the new species
+and putting the rates over the arrows, we obtain exactly these
+equations from
+\[
+\begin{array}{llll}
+ \varnothing\xrightarrow{C/b} X_2 &
+ X_1\xrightarrow{k}\varnothing &
+ X_2\xrightarrow{b} X_1 &
+ X_1+X_2\xrightarrow{2kb}\varnothing\\[4pt]
+ 2X_1\xrightarrow{k^2}3X_1 &
+ 2X_1\xrightarrow{U/b}2X_1+X_2 &
+ 2X_2\xrightarrow{b^2}X_1+2X_2 &
+ 2X_2\xrightarrow{(k+6)b}3X_2 .
+\end{array}
+\]
+All rates are positive and algebraic. Affine conjugacy preserves the two
+hyperbolic cycles, their stability and the equilibria they surround.
+
+Rational rates also exist on the same eight arrows. The two
+return displacements have simple zeros by hyperbolicity, so both
+cycles persist for all nearby rate vectors by the implicit function
+theorem. Taking disjoint thin annuli inside the open quadrant
+keeps the cycles positive, with their respective simple equilibria
+inside. This open set of rate vectors contains positive rational
+vectors. Only the displayed algebraic rates are asserted to give
+the exact affine conjugacy.
+
+\section{A check against the focal formula of Rousseau and Schlomiuk}
+Return to the eleven-reaction field of Table~\ref{rates}.
+Its reflection $T$ pairs each cycle with a cycle in the other nest. In this symmetric setting the general
+distribution theorem \cite[Theorem~1.2]{Z} alone thus bounds the
+number in each nest by one. The local calculation below checks
+the normalization of the energy estimate independently of the
+existence proof at $\mu=10^{-12}$.
+
+At $\mu=0$ put $u=U-V/\sqrt2$, $v=U+\sqrt2\,V$ and
+$\tau=\sqrt2\,t$. In the new time the field belongs to the family
+\[
+ \frac{dU}{d\tau}=-V+2UV+\alpha V^2,\qquad
+ \frac{dV}{d\tau}=U-U^2+\beta V^2
+\]
+with $\alpha=-4\sqrt2$, $\beta=-10$. The rotation $x=-V,\ y=U$
+gives equation (4.1) of Rousseau and Schlomiuk \cite{RS} with
+$(a,b,c,d)=(-\beta,0,\alpha,-2)$. Their equation (4.5) gives
+the cubic radial coefficient $\alpha(1+\beta)/4$. The two zero
+branches give centers, in agreement with their proposition on
+p.~14. For $\alpha=0$ reflection in $V=0$ reverses time, and
+for $\beta=-1$ the field is Hamiltonian.
+
+Here the coefficient is $9\sqrt2$. Since
+$r^2=3(U^2+V^2)/2$, conversion to the original time and radius
+gives $\sqrt2\,(9\sqrt2)/(3/2)=12$. This is the cubic radial
+coefficient corresponding to the term $24r^4$ in $\dot E$.
+The focal formula and the center conclusion are classical.
+
+\section{Discussion}\label{discussion}
+When two nests contain positive limit cycles, the axis inequalities
+and the quadratic degree bound determine both counts. Neither ingredient
+can simply be dropped. The unrestricted examples in
+Section~\ref{charts} exhibit the split $(3,1)$. At degree three,
+two preprints by Besevic report trimolecular networks with nine and ten cycles,
+including a split of six and four in the reversible example
+\cite{Nine,Ten}. The construction
+of four algebraic cycles by Plesa, Erban, Gasull and Craciun
+\cite[\S4]{PEGC} has degree four.
+
+Figure~\ref{fig:index} also shows where the argument stops.
+Nested contours enclose the same equilibrium, so an outer contour
+contributes no new index. Three positive cycles are known to occur.
+
+\medskip
+\pdfbookmark[2]{Open Question 7.1. Four cycles around one equilibrium}{question-one}
+\noindent\textbf{Open Question 7.1. Four cycles around one equilibrium}\par\nobreak
+\noindent
+Can a system in $\Snet$ have at least four positive limit cycles
+around a single equilibrium? A positive answer would raise the
+known lower bound. A negative answer would give $S(2)=3$.
+
+
+\medskip
+\noindent\textbf{Reaction count.}
+The same two cycles can be realized with different numbers of
+reactions. A lower bound excludes whole families of small
+networks from the search for two positive cycles with disjoint
+interiors. With at most two molecules per reactant complex and
+three per product complex, eight reactions suffice even with
+rational rates.
+
+\newpage
+\noindent\textbf{Lower bound.}
+A two-species mass-action network with at most two molecules per
+reactant complex and three per product complex needs at least
+five reactions for two positive limit cycles with disjoint interiors.
+We deduce this from the computational classification of Banaji,
+Boros and Hofbauer \cite{BBH} and the following observation.
+
+To apply their results we need two nondegenerate positive
+equilibria. Take an equilibrium $p$ inside either cycle. One exists
+by the index theorem. If
+$DF(p)$ had a real eigenvector $v$, quadraticity would give
+\[
+ \det(v,F(p+tv))=ct^2
+\]
+for some real $c$. If $c\ne0$, every crossing of this line by the
+cycle would have the same direction. If $c=0$, the line would be
+invariant. Neither is possible for a closed orbit surrounding $p$.
+Thus each enclosed equilibrium has nonreal eigenvalues, positive
+determinant and index $+1$. The index sum is one, so there is
+exactly one in each interior.
+
+The reaction vectors span the plane, since otherwise all trajectories
+lie in affine lines. The reaction rates at either equilibrium give a
+strictly positive vector in the kernel of the stoichiometric matrix.
+Thus the network has rank two and is dynamically nontrivial.
+By \cite[Theorem~12]{BBH}, a two-species network of rank two
+with fewer than four distinct reactant complexes has at most
+one nondegenerate positive equilibrium. Four reactions would
+therefore require four distinct reactants. Under the two size
+limits the classification in \cite[Lemma~21, Theorem~22 and Remark~23(f--h)]{BBH} gives
+5,897 classes. Of these, 33 admit no positive nondegenerate
+equilibrium. The computational checks in \cite[Remark~23(g,h)]{BBH}
+give at most one
+positive equilibrium in 5,030 classes and opposite determinant
+signs at any pair of positive equilibria in the remaining 834.
+Thus the classification excludes four reactions.
+
+\medskip
+\pdfbookmark[2]{Open Question 7.2. The fewest reactions for two occupied nests}{question-two}
+\noindent\textbf{Open Question 7.2. The fewest reactions for two occupied nests}\par\nobreak
+\noindent
+For two positive limit cycles with disjoint interiors, is the
+minimum number of reactions five, six, seven or eight? Here we
+allow at most two molecules per reactant complex and three per
+product complex.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+\section{Reproducing the calculations}
+The supplement \texttt{quadratic-kinetics-companion-v1.1.tar.gz}
+contains the eleven-reaction example. To verify the download,
+use the SHA-256 digest
+\begin{center}
+\small\texttt{b309af347a26b3943777c22b210ec2df2966a7b69178073be25796bf0a14699c}
+\end{center}
+\noindent
+For provenance only, the SHA-256 digest of the undistributed
+signed research archive is
+\begin{center}
+\small\texttt{c2fbe509eca55e9c2d366d39f6dc97a2ebfc9898799d40f3db9a0f01ac3d880e}
+\end{center}
+\noindent
+The public edition changes the directory name, explanatory notes,
+one output label in \texttt{focal.py} and its receipt, and the manifest.
+The reaction data, parameters and calculations are unchanged.
+
+The files \texttt{THEOREM.md},
+\texttt{CHARTS.md} and \texttt{ENCLOSURES.md} explain the proof,
+the changes of coordinates and the annulus estimates, respectively.
+
+From the extracted directory run \texttt{python3 replay.py} with
+Python 3.10 or later, assertions enabled and SymPy installed.
+With Python 3.14.4 and SymPy 1.14.0, the full run took about
+16 seconds on one CPU core and the exact checks about five seconds.
+The runner checks 16 file digests in \texttt{SHA256SUMS} and
+compares five outputs byte for byte. For a shorter exact check,
+run \verb|python3 replay.py --exact-only|. This runs
+\texttt{certify.py} for Table~\ref{rates} and \eqref{bounds},
+\texttt{seeds.py} for the two charts and \texttt{focal.py}
+for the symmetric family. The eight-reaction calculation is given in full in
+Section~\ref{eight}. The polynomial remainder bounds in
+Section~\ref{annulus} can also be checked directly by \eqref{major}.
+
+The survey is exploratory. In 27 of 131 fields the sampled return
+displacement changed sign near each focus. None showed two brackets
+at one focus and one at the other. On the initial mesh 2,818
+turns failed the integration criteria in the README. Finite meshes
+can miss close or tangential zeros. The separate \texttt{calibration.py}
+found three brackets in one nest of the unrestricted field
+\cite[Eq.~(20)]{YZ}. Use \verb|python3 survey.py --rows| to list
+the fields. No proof depends on the survey.
+
+\begin{thebibliography}{99}
+\bibitem{BBH}
+M.~Banaji, B.~Boros and J.~Hofbauer,
+\href{https://doi.org/10.1007/s11071-024-10068-1}{Bifurcations in planar, quadratic mass-action networks with few reactions and low molecularity},
+Nonlinear Dyn. \textbf{112} (2024), 21425--21448.
+
+\bibitem{Nine}
+I.~Besevic, Nine certified limit cycles in a globally dissipative trimolecular mass-action chemical reaction network,
+preprint (2026), \href{https://hexagonmath.org/2612.00848v1}{Hexagon 2612.00848v1}.
+
+\bibitem{Ten}
+I.~Besevic, Ten certified limit cycles in a globally dissipative strictly reversible trimolecular mass-action chemical reaction network,
+preprint (2026), \href{https://hexagonmath.org/2612.01130v1}{Hexagon 2612.01130v1}.
+
+\bibitem{CW}
+L.~Chen and M.~Wang,
+\href{https://actamath.cjoe.ac.cn/Jwk_sxxb_cn/EN/10.12386/A1979sxxb0069}{The relative position and number of limit cycles of the quadratic differential system},
+Acta Math. Sinica (Chinese Ser.) \textbf{22} (1979), 751--758.
+
+\bibitem{CE}
+G.~Craciun and R.~Erban,
+\href{https://doi.org/10.1007/s00285-025-02221-0}{Planar chemical reaction systems with algebraic and non-algebraic limit cycles},
+J. Math. Biol. \textbf{90} (2025), Art.~64.
+
+\bibitem{E}
+C.~Escher,
+\href{https://doi.org/10.1016/0301-0104(81)87009-7}{Bifurcation and coexistence of several limit cycles in models of open two-variable quadratic mass-action systems},
+Chem. Phys. \textbf{63} (1981), 337--348.
+
+\bibitem{GT}
+Z.~Galias and W.~Tucker,
+\href{https://doi.org/10.1016/j.amc.2021.126691}{The Songling system has exactly four limit cycles},
+Appl. Math. Comput. \textbf{415} (2022), Art.~126691.
+
+\bibitem{HT}
+V.~H\'ars and J.~T\'oth,
+\href{https://math.bme.hu/~jtoth/pubtexts/SzegedInverse.pdf}{On the inverse problem of reaction kinetics},
+in \emph{Qualitative Theory of Differential Equations} (Szeged, 1979),
+Colloq. Math. Soc. J\'anos Bolyai \textbf{30}, North-Holland, 1981, 363--379.
+
+\bibitem{PEGC}
+T.~Plesa, R.~Erban, A.~Gasull and G.~Craciun,
+From algebraic curves to chemical limit cycles,
+preprint (2026), \href{https://arxiv.org/abs/2611.40065}{arXiv:2611.40065}.
+
+\bibitem{PVE}
+T.~Plesa, T.~Vejchodsk\'y and R.~Erban,
+\href{https://doi.org/10.1007/s10910-016-0656-1}{Chemical reaction systems with a homoclinic bifurcation: an inverse problem},
+J. Math. Chem. \textbf{54} (2016), 1884--1915.
+
+\bibitem{Pota}
+Gy.~P\'ota,
+\href{https://doi.org/10.1063/1.444861}{Two-component bimolecular systems cannot have limit cycles: a complete proof},
+J. Chem. Phys. \textbf{78} (1983), 1621--1622.
+
+\bibitem{RS}
+C.~Rousseau and D.~Schlomiuk,
+\href{https://doi.org/10.4064/ap-49-1-1-16}{Generalized Hopf bifurcations and applications to planar quadratic systems},
+Ann. Polon. Math. \textbf{49} (1988), 1--16.
+
+\bibitem{ST}
+B.~Schuman and J.~T\'oth,
+\href{https://doi.org/10.1016/S0007-4497(03)00019-8}{No limit cycle in two species second order kinetics},
+Bull. Sci. Math. \textbf{127} (2003), 222--230.
+
+\bibitem{Shi}
+S.~Shi, \href{https://files.sciengine.com/pdfs/1000-0001/CFfG5eqAgZrTcM3dj.pdf}{An example of a quadratic system with at least four limit cycles} (Chinese),
+Sci. Sinica (1979), no.~11, 1051--1056. English edition, A concrete example of the existence of four limit cycles for plane quadratic systems,
+Sci. Sinica \textbf{23} (1980), 153--158.
+
+\bibitem{YZ}
+P.~Yu and Y.~Zeng,
+\href{https://doi.org/10.1142/S0218127420502363}{Visualization of four limit cycles in near-integrable quadratic polynomial systems},
+Int. J. Bifurcation Chaos \textbf{30} (2020), Art.~2050236.
+
+\bibitem{Z}
+A.~Zegeling,
+\href{https://doi.org/10.1515/anona-2024-0012}{Nests of limit cycles in quadratic systems},
+Adv. Nonlinear Anal. \textbf{13} (2024), Art.~20240012.
+
+\bibitem{ZK}
+A.~Zegeling and R.~E.~Kooij,
+\href{https://doi.org/10.1006/jdeq.1998.3503}{The distribution of limit cycles in quadratic systems with four finite singularities},
+J. Differential Equations \textbf{151} (1999), 373--385.
+
+\bibitem{Zhang}
+P.~Zhang,
+\href{https://doi.org/10.1007/BF02969414}{On the distribution and number of limit cycles for quadratic systems with two foci},
+Qual. Theory Dyn. Syst. \textbf{3} (2002), 437--463.
+\end{thebibliography}
+\end{document}
