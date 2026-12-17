@@ -1,0 +1,28 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+public import PositiveCycles.Outer.Sector2A
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-! # Strict sign on sector 2 by homogeneous subdivision -/
+
+@[expose] public section
+noncomputable section
+namespace PositiveCycles
+
+open Set Filter Topology
+
+namespace Charts.Outer
+
+set_option maxHeartbeats 12000000 in
+theorem sector2 : Good r2 r3 axis := by
+  refine ab sector2a (ab ?_ ?_)
+  all_goals
+    intro a b c ha hb hc hp
+    simp only [r2,r3,axis,Prod.fst_add,Prod.snd_add,Prod.smul_fst,Prod.smul_snd,
+      smul_eq_mul,test,gap,dx,dv,velocity,vertical,quartic,div,song]
+    ring_nf
+    rcases hp with hp|hp <;> positivity
+
+end Charts.Outer
+end PositiveCycles
