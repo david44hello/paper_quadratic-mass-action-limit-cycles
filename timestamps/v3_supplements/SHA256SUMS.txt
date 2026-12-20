@@ -1,0 +1,2 @@
+b309af347a26b3943777c22b210ec2df2966a7b69178073be25796bf0a14699c  quadratic-kinetics-companion-v1.1.tar.gz
+ec8d6eec94383aea34aba8399d6a32906f7b83a80770d807a8a737739a4c062f  quadratic-kinetics-companion-v1.1.tar.gz.sha256
