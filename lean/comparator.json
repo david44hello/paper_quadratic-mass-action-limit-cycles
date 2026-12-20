@@ -2,15 +2,13 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "PositiveCycles.theorem_A_direct",
-    "PositiveCycles.corollary_B_full",
-    "PositiveCycles.eleven_full",
-    "PositiveCycles.Examples.eight_cycles_direct"
+    "PlanarQuadraticCycles.two_occupied_positive_nests_unique"
   ],
   "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ]
+  ],
+  "enable_nanoda": true
 }

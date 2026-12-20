@@ -1,47 +1,15 @@
-# Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium
+# Uniqueness in two occupied positive nests of planar quadratic fields
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (First version: December 11, 2026; This version: December 20, 2026 — Page-1 Lean verification summary update, mathematics and Lean source unchanged)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25457063](https://doi.org/10.5281/zenodo.25457063) · [Zenodo (latest version): 10.5281/zenodo.25110917](https://doi.org/10.5281/zenodo.25110917) | [Hexagon 2612.01344](https://hexagonmath.org/2612.01344)  
-**Lean 4 formalization (`v3`):** https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v3/lean
+The sole compared statement, `PlanarQuadraticCycles.two_occupied_positive_nests_unique`, imports only three Mathlib modules with zero top-level custom definitions (using explicit theorem-local `let` bindings), zero custom interface structures, and zero custom axioms, and its proof in `lean/RegistrySolution.lean` uses zero open proofs and only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) by privately importing `PositiveCycles.Direct`. Formalizing [Theorem A](https://doi.org/10.5281/zenodo.25110917) of *Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium* (public `v3` edition, [Zenodo `v3`](https://doi.org/10.5281/zenodo.25457063), public `v3` TeX line 44, definitions lines 68–73, and Theorem A lines 74–81), Lean proves that for every real planar polynomial vector field `F = (P, Q)` of degree at most two satisfying the weak inward inequalities `P(0, y) ≥ 0` (`y ≥ 0`) and `Q(x, 0) ≥ 0` (`x ≥ 0`), if two distinct equilibria each have a nonempty nest of positive limit cycles, then each such nest contains a unique positive limit cycle.
 
-[Read the v3 paper](paper/Goel_limit_cycles_v3.pdf) (`MD5 2c7ba288395131b74b4d1e62045112bb`) · [v3 LaTeX source](paper/Goel_limit_cycles_v3.tex) (`MD5 7d8a83b629d52fc1536821561360a44e`)
+| Component | Verified Theorem A statement (public `v3` TeX lines 44, 68–73, 74–81) |
+|---|---|
+| Vector field & axis signs | Real planar polynomial field `F = (P, Q)` of degree at most two given by its twelve real monomial coefficients (allowing lower-degree and degenerate fields), with weak axis inequalities `P(0, y) ≥ 0` for all `y ≥ 0` and `Q(x, 0) ≥ 0` for all `x ≥ 0` (vanishing on an entire coordinate ray is permitted). |
+| Cycles & enclosure | A positive limit cycle is the image `Set.range γ` of a nonconstant periodic solution (`0 < T`, `Function.Periodic γ T`, `HasDerivAt γ (F (γ t)) t` in the product topology and norm on `ℝ × ℝ`, `∃ s t, γ s ≠ γ t`), isolated among periodic images inside an open neighborhood, lying wholly in the open positive quadrant `(0, ∞)²`, and enclosing an equilibrium `q` (`F q = 0`) via a bounded connected component `connectedComponentIn Cᶜ q` (`q ∉ C`). No hyperbolicity, simplicity, or equilibrium count is assumed. |
+| Two-nest uniqueness | For any `p ≠ q`, if both `positiveNest F p` and `positiveNest F q` are nonempty, then `(∃! C, C ∈ positiveNest F p) ∧ (∃! C, C ∈ positiveNest F q)` (both directions of uniqueness). |
 
-## Abstract
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-How can the limit cycles of a planar quadratic mass-action system be distributed among its equilibria? We prove that if cycles in the open positive quadrant surround two different equilibria, exactly one surrounds each, even when the cycles are nonhyperbolic. Thus any three or more positive limit cycles surround the same equilibrium. Building on Zegeling's distribution theorems for quadratic fields, we obtain the result from the signs of the vector field on the axes, without prescribing the number of equilibria. We give rigorous enclosures for the two cycles of an eleven-reaction network with rational rates and show that eight reactions suffice for one positive cycle around each of two equilibria. These results are verified in Lean.
+This single comparison covers Theorem A alone (`PlanarQuadraticCycles.two_occupied_positive_nests_unique`, proved directly from `PositiveCycles.theorem_A_direct` in the retained byte-for-byte `PositiveCycles` library first released in public `v2` commit `ebd54e4295767a701d181ec6c3e53dbd74aadf00` and unchanged in public `v3` commit `9dda302940798b79038e080e7c998a2fa74a64fe`). Corollary B, Proposition C and its eleven- and eight-reaction network realizations, whole-plane finiteness or integer-count statements (including the separate supporting declaration `Coverage.integer_count` that takes Bamón's 1986 theorem as an explicit hypothesis), and all other declarations in `PositiveCycles` remain outside this comparison. The [claim map](lean/CLAIM_MAP.tsv) indexes the sole compared theorem together with its underlying declaration `PositiveCycles.theorem_A_direct`.
 
-## Lean 4 Formalization
-
-These results are verified in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda 0.4.32` (Theorem A, Corollary B, and both systems of Proposition C; zero custom axioms). See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
-
-## Reproducing the calculations
-
-Download the [verification archive](supplement/quadratic-kinetics-companion-v1.1.tar.gz) and its [SHA-256 checksum](supplement/quadratic-kinetics-companion-v1.1.tar.gz.sha256) into the same directory. Run the commands below with Python 3.10 or newer, assertions enabled and SymPy installed.
-
-```sh
-sha256sum -c quadratic-kinetics-companion-v1.1.tar.gz.sha256
-tar -xzf quadratic-kinetics-companion-v1.1.tar.gz
-cd quadratic-kinetics-companion-v1.1
-python3 replay.py
-```
-
-The replay checks 16 file digests and compares the outputs of five programs against the recorded results. For just the exact checks, use `python3 replay.py --exact-only`. The supplement covers the eleven-reaction example. Section 5.2 of the paper gives the eight-reaction construction. The numerical survey is exploratory.
-
-## License
-
-- **Manuscript, LaTeX source, and supplement (`paper/`, `supplement/`):** Copyright © 2026 Dave Goel. All rights reserved.
-- **Lean 4 formalization (`lean/`):** Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
-
-<!-- TIMESTAMP_PROOFS_START -->
-## Cryptographic Timestamp Proofs
-
-Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
-
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (789 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 17:37:07 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 17:37 UTC`)
-- **`v3_supplements`** — [`timestamps/v3_supplements/TIMESTAMP_PROOF.md`](timestamps/v3_supplements/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3_supplements/SHA256SUMS.txt`](timestamps/v3_supplements/SHA256SUMS.txt) (2 files: source archive, supplemental files) | RFC 3161 (DigiCert): `2026-12-20 17:40:58 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 17:40 UTC`)
-
-Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
-
-*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
-<!-- TIMESTAMP_PROOFS_END -->
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE.

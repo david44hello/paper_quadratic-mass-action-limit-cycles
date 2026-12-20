@@ -1,20 +1,27 @@
 #!/usr/bin/env bash
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd -- "$(dirname -- "$0")/.."
+
+for file in lean-toolchain lakefile.toml lake-manifest.json PositiveCycles.lean RegistryChallenge.lean RegistrySolution.lean comparator.json CLAIM_MAP.tsv PrintAxioms.lean FROZEN_STATEMENTS_SHA256SUMS; do
+    if [[ ! -s "$file" ]]; then
+        echo "Missing or empty release input: $file" >&2
+        exit 1
+    fi
+done
+
 sha256sum --quiet -c FROZEN_STATEMENTS_SHA256SUMS
-if grep -rnE '\b(sorry|admit|native_decide|unsafe|implemented_by|extern|csimp|axiom|debug\.skipKernelTC)\b' \
-  PositiveCycles.lean PositiveCycles RegistrySolution.lean PrintAxioms.lean Audit.lean
-then
-  echo 'Unexpected construct in the solution or a probe.' >&2
-  exit 1
-else
-  status=$?
-  if ((status != 1)); then exit "$status"; fi
+python3 -B scripts/audit.py --scan
+
+if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
+    if [[ -L .lake/packages || -L .lake/packages/mathlib ]]; then
+        echo 'The linked package cache is missing Mathlib.olean.' >&2
+        exit 1
+    fi
+    lake exe cache get
 fi
-test "$(grep -c '^  sorry$' RegistryChallenge.lean)" = 4
-test "$(grep -ow 'sorry' RegistryChallenge.lean | wc -l)" = 4
+
 lake env lean --version
-lake build
-lake build RegistryChallenge RegistrySolution
-python3 scripts/audit.py
+lake --no-cache build PositiveCycles RegistrySolution RegistryChallenge
+python3 -B scripts/audit.py
+echo 'PASS Build, source scan and mapped declaration audit.'

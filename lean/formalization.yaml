@@ -1,0 +1,318 @@
+version: v0.4
+project:
+  name: Uniqueness in two occupied positive nests of planar quadratic fields
+  description: >-
+    The sole compared statement,
+    PlanarQuadraticCycles.two_occupied_positive_nests_unique, imports only three
+    Mathlib modules with zero top-level custom definitions (using explicit
+    theorem-local let bindings), zero custom interface structures, and zero
+    custom axioms, and its proof in RegistrySolution uses zero open proofs and
+    only Lean's three standard axioms (propext, Classical.choice, Quot.sound) by
+    privately importing PositiveCycles.Direct. Formalizing Theorem A alone of
+    the cited public v3 paper (Zenodo v3 DOI 10.5281/zenodo.25457063 under
+    concept DOI 10.5281/zenodo.25110917; public v3 TeX line 44, definitions
+    lines 68-73, and Theorem A lines 74-81), Lean proves that for every real
+    planar polynomial vector field F = (P, Q) of degree at most two (given by
+    all twelve real monomial coefficients, allowing lower-degree and degenerate
+    fields) satisfying the weak inward axis inequalities P(0, y) >= 0 for all
+    y >= 0 and Q(x, 0) >= 0 for all x >= 0 (allowing vanishing on an entire
+    axis), and for any two distinct points p != q in R x R, if both
+    positiveNest F p and positiveNest F q are nonempty, then each nest contains
+    a unique positive limit cycle. A positive limit cycle is defined as the
+    image Set.range gamma of a nonconstant periodic solution (0 < T,
+    Function.Periodic gamma T, HasDerivAt gamma (F (gamma t)) t in the product
+    topology and norm on R x R, and exists s t, gamma s != gamma t), isolated
+    among periodic orbit images inside an open neighborhood (without assuming
+    hyperbolicity or simplicity), lying wholly in the open positive quadrant
+    (0, infinity)^2, and enclosing an equilibrium q (F q = 0) in a bounded
+    connected component of the complement (q not in C and
+    connectedComponentIn C^c q bounded). Both directions of uniqueness are
+    retained. The proof in the retained byte-for-byte PositiveCycles library
+    (first released in public v2 commit ebd54e4295767a701d181ec6c3e53dbd74aadf00
+    and unchanged in public v3) proves the four-equilibrium distribution bound
+    internally from a proved Lienard comparison and uses the original weak axis
+    signs (Faces) in PositiveCycles.WeightPair and PositiveCycles.Weighted to
+    obtain a perturbation giving the required rotations at both nests and
+    approximability by four-real-equilibrium fields fixing both equilibria
+    (without requiring every perturbed field to satisfy Faces), reducing
+    Theorem A to that bound without citing external theorems as axioms.
+    Corollary B, Proposition C and its eleven- and eight-reaction network
+    realizations, whole-plane finiteness or integer counts (including the
+    separate uncompared supporting declaration Coverage.integer_count taking
+    Bamon's 1986 theorem as an explicit hypothesis), and all other library
+    declarations remain outside this comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DS]
+  msc2020: [34C07, 92E20]
+sources:
+- title: Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25110917
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25110917
+  relationship: formalizes
+  note: >-
+    Zenodo concept DOI resolving to the public v3 edition (Zenodo v3 record
+    https://zenodo.org/records/25457063, DOI 10.5281/zenodo.25457063; Hexagon
+    2612.01344; public v3 tag commit 9dda302940798b79038e080e7c998a2fa74a64fe,
+    post-timestamp main base 5fd1a38c31f499c545712dfdcb8d5853f94d6f9b), public
+    v3 TeX line 44 (scope footnote), lines 68-73 (limit cycle, nest, and open
+    positive quadrant definitions), and lines 74-81 (Theorem A and weak axis
+    inequalities; lines 68-81 are byte-identical to public v2 TeX lines 65-78).
+    Compares Theorem A alone
+    (PlanarQuadraticCycles.two_occupied_positive_nests_unique, proved from
+    PositiveCycles.theorem_A_direct); Corollary B, Proposition C and its eleven-
+    and eight-reaction networks, whole-plane finiteness or integer counts
+    (including the separate supporting count taking Bamon's theorem as an
+    explicit hypothesis), and all other declarations remain outside this
+    comparison.
+- title: Nests of limit cycles in quadratic systems
+  authors: [A. Zegeling]
+  id: 10.1515/anona-2024-0012
+  type: paper
+  location: https://doi.org/10.1515/anona-2024-0012
+  relationship: background
+  note: >-
+    Background on nests of limit cycles and distribution theorems for general
+    planar quadratic vector fields; the four-equilibrium distribution bound used
+    for Theorem A is proved internally in Lean rather than assumed as an
+    external hypothesis.
+- title: The distribution of limit cycles in quadratic systems with four finite singularities
+  authors: [A. Zegeling, R. E. Kooij]
+  id: 10.1006/jdeq.1998.3503
+  type: paper
+  location: https://doi.org/10.1006/jdeq.1998.3503
+  relationship: background
+  note: >-
+    Classical (1, 1) distribution bound for planar quadratic systems with four
+    finite singularities; PositiveCycles.Direct proves the required
+    four-equilibrium bound internally from a proved Lienard arc comparison.
+- title: On the distribution and number of limit cycles for quadratic systems with two foci
+  authors: [P. Zhang]
+  id: 10.1007/BF02969414
+  type: paper
+  location: https://doi.org/10.1007/BF02969414
+  relationship: background
+  note: >-
+    Classical distribution theorem for general planar quadratic systems with two
+    foci, showing at least one of two occupied nests is a singleton without axis
+    inequalities.
+- title: Planar chemical reaction systems with algebraic and non-algebraic limit cycles
+  authors: [G. Craciun, R. Erban]
+  id: 10.1007/s00285-025-02221-0
+  type: paper
+  location: https://doi.org/10.1007/s00285-025-02221-0
+  relationship: background
+  note: >-
+    Motivates the question of possible numbers and nest configurations of
+    positive limit cycles in planar quadratic mass-action networks (class S_2,
+    Section 1).
+- title: Bifurcation and coexistence of several limit cycles in models of open two-variable quadratic mass-action systems
+  authors: [C. Escher]
+  id: 10.1016/0301-0104(81)87009-7
+  type: paper
+  location: https://doi.org/10.1016/0301-0104(81)87009-7
+  relationship: background
+  note: >-
+    Background on coexistence of three positive limit cycles in two-species
+    quadratic mass-action systems.
+related_formalizations:
+- id: https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/ebd54e4295767a701d181ec6c3e53dbd74aadf00/lean
+  relationship: builds-on
+  note: >-
+    Reuses the signed public v2 PositiveCycles proof library byte-for-byte
+    unchanged (PositiveCycles directory tree
+    add24e5e1ac93cdfd5bbf1489ea88dc972be1603 and root module PositiveCycles.lean
+    blob ef43cb2af4a34a0fa2b3dbdde3826f7bc262c3a2, identical in public v2 commit
+    ebd54e4295767a701d181ec6c3e53dbd74aadf00 and public v3 commit
+    9dda302940798b79038e080e7c998a2fa74a64fe), including
+    PositiveCycles.theorem_A_direct. Adds the new standalone, three-import,
+    zero-top-level-definition Mathlib-only comparison
+    PlanarQuadraticCycles.two_occupied_positive_nests_unique in
+    RegistryChallenge.lean and its proof wrapper in RegistrySolution.lean
+    targeting Theorem A alone, leaving Corollary B, Proposition C, whole-plane
+    counts (including Coverage.integer_count), and all other library
+    declarations outside this comparison.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Uniqueness in two occupied positive nests of planar quadratic fields
+  abstract: >-
+    For every real planar polynomial vector field F = (P, Q) of degree at most
+    two satisfying the weak inward inequalities P(0, y) >= 0 for y >= 0 and
+    Q(x, 0) >= 0 for x >= 0, Lean proves that if two distinct equilibria each
+    have a nonempty nest of positive limit cycles (isolated images of
+    nonconstant periodic solutions wholly in (0, infinity)^2 enclosing that
+    equilibrium in a bounded connected component of the complement), then each
+    such nest contains a unique positive limit cycle. The statement uses only
+    three Mathlib modules, zero top-level custom definitions, and Lean's three
+    standard axioms, with no hyperbolicity, simplicity, strict axis signs, or
+    equilibrium-count premise, and makes no whole-plane finiteness or network
+    realization claim.
+status:
+  completeness: partial
+  scope: >-
+    PlanarQuadraticCycles.two_occupied_positive_nests_unique (Theorem A alone)
+    is the sole compared declaration. RegistryChallenge imports only three
+    Mathlib modules, introduces zero top-level custom definitions (using
+    explicit theorem-local let bindings) and zero custom interface structures,
+    and contains one intentional comparison placeholder. RegistrySolution uses
+    the same three public Mathlib imports and privately imports
+    PositiveCycles.Direct, applying PositiveCycles.theorem_A_direct with zero
+    open proofs, zero warnings, and zero custom axioms. Other declarations of
+    PositiveCycles retained unchanged from the public v2 release (and unchanged
+    in public v3), including Corollary B, Proposition C and its eleven- and
+    eight-reaction network realizations, whole-plane finiteness and
+    integer-count declarations, the four-reaction census, and the separate
+    supporting declaration Coverage.integer_count taking Bamon's 1986 theorem as
+    an explicit hypothesis, remain outside this single comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, separate OpenAI Codex sessions authored,
+      independently verified, and independently read the underlying
+      PositiveCycles formalization preserved byte-for-byte unchanged from the
+      public v2 release (and unchanged in public v3), with public v2
+      unchanged-proof verification on Google Gemini. A separate Google Gemini
+      session with no prior involvement in the underlying formalization
+      authored the standalone Mathlib-only RegistryChallenge statement,
+      RegistrySolution wrapper, and packaging files for the prior v2 private
+      package and performed this v3 rebase and metadata update. Separate OpenAI
+      Codex sessions with no prior involvement in the underlying formalization
+      handled packaging operations and independent statement audit and
+      verification for both the prior v2 private package and this v3 revision;
+      a separate Google Gemini session (which had no proof-authoring or
+      verifier role in the underlying formalization and served only as
+      read-only release clerk for public v2 and v3 and read-only final reader
+      for the prior v2 private package) provided independent read-only
+      statement review. No human verification of the Lean proof is claimed.
+fidelity:
+  divergences: >-
+    Formalizes Theorem A alone of public v3 (Zenodo v3 DOI
+    10.5281/zenodo.25457063 under concept DOI 10.5281/zenodo.25110917; public v3
+    TeX line 44, definitions lines 68-73, and Theorem A lines 74-81) with three
+    documented scope and proof-architecture details: (1) Corollary B,
+    Proposition C (eleven- and eight-reaction realizations), whole-plane
+    finiteness and integer-count results (including the separate uncompared
+    supporting declaration Coverage.integer_count assuming Bamon's 1986
+    theorem), and all other declarations in PositiveCycles remain outside this
+    comparison; (2) the standalone statement represents the degree-at-most-two
+    vector field explicitly by its twelve real monomial coefficients (including
+    lower-degree and degenerate fields) and tests enclosure via boundedness of
+    connectedComponentIn C^c q in the product norm on R x R (topologically
+    equivalent to Euclidean norm); (3) internally, PositiveCycles.Direct reduces
+    Theorem A to a proved four-equilibrium distribution bound derived from a
+    proved Lienard comparison, with PositiveCycles.WeightPair (lines 42-54 and
+    93-103) and PositiveCycles.Weighted using the original weak axis signs
+    (Faces) to obtain the required rotations at both nests and approximability
+    by four-real-equilibrium fields fixing both equilibria without requiring
+    every perturbed field to satisfy Faces, using only Mathlib and Lean's three
+    standard axioms rather than invoking Zegeling's theorem as an external
+    premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Separate independent OpenAI Codex and Google Gemini sessions audited
+    RegistryChallenge.lean, RegistrySolution.lean, and comparator.json and
+    compared the mathematical statements with the public v3 TeX (line 44,
+    definitions lines 68-73, and Theorem A lines 74-81; lines 68-81 are
+    byte-identical to public v2 TeX lines 65-78) and with
+    PositiveCycles.theorem_A_direct, confirming exact mathematical equivalence
+    for Theorem A alone (weak axis inequalities, twelve-coefficient quadratic
+    fields allowing degeneracy, nonconstant periodic solutions in the product
+    topology, isolated orbit images in the open positive quadrant, bounded
+    complement-component enclosure, and both uniqueness conclusions, together
+    with a Lean reverse-implication check). Relative to the prior independently
+    verified Theorem A private package, this rebased v3 revision updates only
+    six map, metadata, and documentation files (README.md, lean/README.md,
+    lean/WHAT_TO_READ.md, lean/CLAIM_MAP.tsv, lean/FROZEN_STATEMENTS_SHA256SUMS
+    for the revised CLAIM_MAP.tsv digest, and lean/formalization.yaml), leaving
+    all 778 Lean, comparator, Lake, and script files byte-for-byte identical.
+    The 779 frozen input hashes, source hygiene scans across all 769 proof and
+    solution Lean files plus the single intentional placeholder in
+    RegistryChallenge.lean, metadata contract checks, and the packaged
+    scripts/check.sh verification of the revised claim map and axiom audit
+    (strictly within [propext, Classical.choice, Quot.sound] for both
+    PlanarQuadraticCycles.two_occupied_positive_nests_unique and
+    PositiveCycles.theorem_A_direct) apply directly to this rebased v3
+    revision. On the 778 byte-for-byte identical Lean, comparator, Lake, and
+    script inputs carried over unchanged from the prior verified package: a
+    cold run of scripts/check.sh completed the full build of PositiveCycles
+    (768 modules), RegistrySolution, and RegistryChallenge (4,001 jobs; 770
+    built modules matching 770 tracked targets; zero warnings in PositiveCycles
+    and RegistrySolution); sandboxed lake comparator runs in standard, paranoid
+    (lean4lean 46,634 declarations, con-leche and con-ron each 46,637 verified
+    declarations, Lean paranoid and default kernels, and NanoDa), and explicit
+    standalone NanoDa 0.4.32 modes accepted
+    PlanarQuadraticCycles.two_occupied_positive_nests_unique, while a negative
+    control changing the first positivity inequality from strict to weak was
+    rejected with exit 1; native leanchecker replayed all 764 distinct
+    declaring modules (763 library modules plus RegistrySolution, with 5 empty
+    parent modules); and all seven full-export checker runs passed across
+    64,489 declaration records covering all 8,504 distinct safe names (7,971
+    public and 533 private, zero missing; 2 generated unsafe recursion helpers
+    excluded by both replay and export; Lean 4.35.0 default and paranoid,
+    Lean4Lean 64,486, con-leche and con-ron 64,489 verified, and bundled NanoDa
+    and standalone NanoDa 0.4.32, two runs of one implementation, each 66,868
+    type-checked with zero type-checking errors and one axiom-display
+    diagnostic each). The retained PositiveCycles library is byte-for-byte
+    identical to public v2 commit ebd54e4295767a701d181ec6c3e53dbd74aadf00 and
+    public v3 commit 9dda302940798b79038e080e7c998a2fa74a64fe (HEAD:lean tree
+    b608badd7adff6e5bca66d6c6d7a594774cf475b).
+alignment:
+  namespace: PlanarQuadraticCycles
+  statements:
+  - source: >-
+      Theorem A (public v3 edition, Zenodo DOI 10.5281/zenodo.25457063 under
+      concept DOI 10.5281/zenodo.25110917; public v3 TeX line 44, definitions
+      lines 68-73, and Theorem A lines 74-81): for any real planar polynomial
+      vector field F = (P, Q) of degree at most two satisfying P(0, y) >= 0 for
+      y >= 0 and Q(x, 0) >= 0 for x >= 0, if two distinct equilibria each have a
+      nonempty nest of positive limit cycles, then each such nest contains a
+      unique positive limit cycle.
+    lean: PlanarQuadraticCycles.two_occupied_positive_nests_unique
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Standalone Mathlib-only Theorem A statement with zero top-level custom
+      definitions and zero custom axioms (only propext, Classical.choice,
+      Quot.sound). Expresses the same mathematical statement as
+      PositiveCycles.theorem_A_direct in PositiveCycles.Direct using explicit
+      theorem-local let bindings and three Mathlib imports, proved in
+      RegistrySolution by applying PositiveCycles.theorem_A_direct directly to
+      all twelve coefficients in order. Corollary B, Proposition C, whole-plane
+      finiteness or integer counts (including the separate supporting
+      Coverage.integer_count taking Bamon's theorem as a hypothesis), and all
+      other library declarations remain outside this comparison.
+acknowledgements: >-
+  Uses Mathlib v4.35.0; builds directly on the verified PositiveCycles library
+  first released in public v2 (commit ebd54e4295767a701d181ec6c3e53dbd74aadf00)
+  and unchanged in public v3 (commit 9dda302940798b79038e080e7c998a2fa74a64fe).
