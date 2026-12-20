@@ -1,11 +1,11 @@
 # Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (First version: December 11, 2026; This version: December 17, 2026)  
-**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25110917](https://doi.org/10.5281/zenodo.25110917) | [Hexagon 2612.01344](https://hexagonmath.org/2612.01344)  
-**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v2/lean
+**Version:** `v3` (First version: December 11, 2026; This version: December 20, 2026 — Page-1 Lean verification summary update, mathematics and Lean source unchanged)  
+**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25457063](https://doi.org/10.5281/zenodo.25457063) · [Zenodo (latest version): 10.5281/zenodo.25110917](https://doi.org/10.5281/zenodo.25110917) | [Hexagon 2612.01344](https://hexagonmath.org/2612.01344)  
+**Lean 4 formalization (`v3`):** https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v3/lean
 
-[Read the v2 paper](paper/Goel_limit_cycles_v2.pdf) · [v2 LaTeX source](paper/Goel_limit_cycles_v2.tex) · [v1.91 paper](paper/Goel_limit_cycles_v1.91.pdf) · [v1.91 LaTeX source](paper/Goel_limit_cycles_v1.91.tex)
+[Read the v3 paper](paper/Goel_limit_cycles_v3.pdf) (`MD5 2c7ba288395131b74b4d1e62045112bb`) · [v3 LaTeX source](paper/Goel_limit_cycles_v3.tex) (`MD5 7d8a83b629d52fc1536821561360a44e`)
 
 ## Abstract
 
@@ -13,7 +13,7 @@ How can the limit cycles of a planar quadratic mass-action system be distributed
 
 ## Lean 4 Formalization
 
-The folder [`lean/`](lean/) contains a Lean 4 formalization of the main results of this paper (Theorem A, Corollary B, and both systems of Proposition C; zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`). See [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+These results are verified in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda 0.4.32` (Theorem A, Corollary B, and both systems of Proposition C; zero custom axioms). See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
 
 ## Reproducing the calculations
 
