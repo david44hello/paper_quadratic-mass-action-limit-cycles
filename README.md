@@ -38,7 +38,7 @@ The replay checks 16 file digests and compares the outputs of five programs agai
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (789 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 17:37:07 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 17:37 UTC`)
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (789 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 17:37:07 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980959** (`2026-12-20 17:44:32 UTC`)
 - **`v3_supplements`** — [`timestamps/v3_supplements/TIMESTAMP_PROOF.md`](timestamps/v3_supplements/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3_supplements/SHA256SUMS.txt`](timestamps/v3_supplements/SHA256SUMS.txt) (2 files: source archive, supplemental files) | RFC 3161 (DigiCert): `2026-12-20 17:40:58 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 17:40 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
