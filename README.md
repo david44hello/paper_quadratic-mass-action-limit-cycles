@@ -1,19 +1,20 @@
 # Three or more positive limit cycles in a planar quadratic mass-action system surround the same equilibrium
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (First version: December 11, 2026; This version: December 20, 2026 — Page-1 Lean verification summary update, mathematics and Lean source unchanged)  
-**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25457063](https://doi.org/10.5281/zenodo.25457063) · [Zenodo (latest version): 10.5281/zenodo.25110917](https://doi.org/10.5281/zenodo.25110917) | [Hexagon 2612.01344](https://hexagonmath.org/2612.01344)  
-**Lean 4 formalization (`v3`):** https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v3/lean
+**Version:** `v4` (First version: December 11, 2026; This version: December 21, 2026 UTC — adds live Palomar registration citation for Theorem A alone; mathematics and Lean 4 formalization unchanged from `v3`)  
+**Preprint:** [Zenodo (`v4`): 10.5281/zenodo.25468065](https://doi.org/10.5281/zenodo.25468065) · [Zenodo (`v3`): 10.5281/zenodo.25457063](https://doi.org/10.5281/zenodo.25457063) · [Zenodo (latest version): 10.5281/zenodo.25110917](https://doi.org/10.5281/zenodo.25110917) | [Hexagon 2612.01344](https://hexagonmath.org/2612.01344)  
+**Lean 4 formalization (`v4`):** https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v4/lean · **Cryptographic timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/main/timestamps)
 
-[Read the v3 paper](paper/Goel_limit_cycles_v3.pdf) (`MD5 2c7ba288395131b74b4d1e62045112bb`) · [v3 LaTeX source](paper/Goel_limit_cycles_v3.tex) (`MD5 7d8a83b629d52fc1536821561360a44e`)
+[Read the v4 paper](paper/Goel_limit_cycles_v4.pdf) (`MD5 9f9d0e4f7ee6242c4df49dbad1cdf0b9`) · [v4 LaTeX source](paper/Goel_limit_cycles_v4.tex) (`MD5 d431a702dd33718824715e75f88f20af`)
 
 ## Abstract
 
 How can the limit cycles of a planar quadratic mass-action system be distributed among its equilibria? We prove that if cycles in the open positive quadrant surround two different equilibria, exactly one surrounds each, even when the cycles are nonhyperbolic. Thus any three or more positive limit cycles surround the same equilibrium. Building on Zegeling's distribution theorems for quadratic fields, we obtain the result from the signs of the vector field on the axes, without prescribing the number of equilibria. We give rigorous enclosures for the two cycles of an eleven-reaction network with rational rates and show that eight reactions suffice for one positive cycle around each of two equilibria. These results are verified in Lean.
 
-## Lean 4 Formalization
+## Lean 4 Verification & Palomar Registration
 
-These results are verified in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda 0.4.32` (Theorem A, Corollary B, and both systems of Proposition C; zero custom axioms). See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+- **Full Lean 4 formalization (`v4`, identical to `v3`, 4 compared statements):** [`lean/`](https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v4/lean) — Theorem A, Corollary B, and both the 11-reaction and 8-reaction systems of Proposition C are verified unconditionally in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda` 0.4.32 (zero custom axioms). One supporting non-Abstract remark (the integer-count step after Corollary B) relies on Bamón's 1986 finiteness theorem; none of the four compared statements use it. See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+- **Palomar registration (`v3.01`, Theorem A alone):** [PALOMAR-2026-12-21-000004 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000004&version=1) on [`v3.01/lean`](https://github.com/david44hello/paper_quadratic-mass-action-limit-cycles/tree/v3.01/lean) — covers **only Theorem A** (`PlanarQuadraticCycles.two_occupied_positive_nests_unique`: uniqueness in two occupied positive nests of planar quadratic fields in the open positive quadrant, where nest membership also requires enclosing its equilibrium), excluding whole-plane counts, Corollary B, Proposition C, and the chemical network examples.
 
 ## Reproducing the calculations
 
